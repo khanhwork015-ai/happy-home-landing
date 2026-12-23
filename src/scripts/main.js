@@ -1,178 +1,144 @@
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
-const goc = document.documentElement, { quan, phong } = JSON.parse($('#du-lieu').textContent);
-const kep = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
-const em = (x) => x * x * (3 - 2 * x);
-const canh = $$('.canh'), lop = $$('.lop'), ghe = $('#ghe'), CUOI = canh.length - 1;
+const goc = document.documentElement, { quan, loi } = JSON.parse($('#du-lieu').textContent);
 const itDong = matchMedia('(prefers-reduced-motion:reduce)').matches;
-let phim = null; // bản điện ảnh, chỉ có trên máy bàn
-goc.classList.add('js');
+const NHIP = 3000; // mỗi cảnh 3 giây
+const bam = (ds, i) => ds.forEach((b, k) => b.setAttribute('aria-pressed', k === i));
 
-/* ---------- Ảnh: tải cảnh đầu trước, phần còn lại sau khi trang đã hiện ---------- */
-const taiLop = (i) => {
-  const p = lop[i]; if (!p || p.dataset.xong) return; p.dataset.xong = 1;
-  const s = $('source', p), im = $('img', p);
-  if (!s.srcset) s.srcset = s.dataset.srcset;
-  if (!im.getAttribute('src')) im.src = im.dataset.src;
-  return im.decode().catch(() => {});
+/* ---------- Ảnh: chỉ tải khi sắp thấy, lỗi thì thử lại ---------- */
+const tai = (p) => { $$('[data-srcset]', p).forEach((s) => { s.srcset = s.dataset.srcset; delete s.dataset.srcset; }); const im = $('img', p); if (im.dataset.src) { im.src = im.dataset.src; delete im.dataset.src; } return im.decode().catch(() => {}); };
+const nhin = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { tai(e.target); nhin.unobserve(e.target); } }), { rootMargin: '700px 300px' });
+$$('picture').forEach((p) => p.closest('.phim') || nhin.observe(p));
+addEventListener('error', (e) => { const im = e.target; if (im.tagName === 'IMG' && im.currentSrc && !im.dataset.lai) { im.dataset.lai = 1; setTimeout(() => { im.src = im.getAttribute('src'); }, 1200); } }, true);
+const khiThay = (el, f, tl = .45) => new IntersectionObserver(([e]) => f(e.isIntersecting), { threshold: tl }).observe(el);
+
+/* ---------- Mở đầu: sáu cảnh tự chạy ---------- */
+{
+  const s = $('#mo-dau'), c = $$('.phim .c'), nut = $$('.gio button'), chu = $('#loi'), dung = $('#dung-phim'); let nay = 0;
+  const toi = async (i) => {
+    if (i === nay) return; await tai(c[i]);
+    c.forEach((x, k) => { x.classList.toggle('cu', k === nay); x.classList.toggle('on', k === i); });
+    nay = i; bam(nut, i); nut.forEach((b, k) => b.classList.toggle('qua', k < i)); chu.textContent = loi[i];
+    tai(c[(i + 1) % c.length]);
+  };
+  nut.forEach((b, i) => { b.onclick = () => toi(i); $('i', b).addEventListener('animationend', () => toi((i + 1) % c.length)); });
+  dung.onclick = () => { const d = s.classList.toggle('dung'); dung.textContent = d ? 'Chạy tiếp' : 'Dừng hình'; };
+  if (itDong) dung.hidden = true;
+  khiThay(s, (t) => s.classList.toggle('khuat', !t), .3);
+  addEventListener('load', () => tai(c[1]));
+}
+
+/* ---------- Nhóm tự chạy: dừng hẳn khi khách chạm vào ---------- */
+const tuChay = (el, buoc) => {
+  let hen = 0, thay = false, het = itDong;
+  const chay = () => { clearInterval(hen); if (thay && !het) hen = setInterval(buoc, NHIP); };
+  khiThay(el, (t) => { thay = t; chay(); }, .5);
+  for (const x of ['pointerdown', 'keydown', 'mouseenter']) el.addEventListener(x, () => { het = true; chay(); }, { passive: true });
 };
-const taiAnh = (r) => $$('img[data-src]', r).forEach((im) => { im.src = im.dataset.src; delete im.dataset.src; });
 
-// Mạng chập chờn: ảnh lỗi thì tự tải lại một lần
-addEventListener('error', (e) => { const im = e.target; if (im.tagName === 'IMG' && im.currentSrc && !im.dataset.lai) { im.dataset.lai = 1; setTimeout(() => { im.src = im.src; }, 1200); } }, true);
+/* ---------- Không gian ---------- */
+{
+  const x = $('.xep'), o = $$('.o', x), rong = matchMedia('(min-width:1024px)'); let i = 0;
+  const mo = (k) => { i = k; o.forEach((b, j) => { b.classList.toggle('on', j === k); b.setAttribute('aria-expanded', j === k); }); if (!rong.matches) x.scrollTo({ left: o[k].offsetLeft - o[0].offsetLeft, behavior: 'smooth' }); };
+  o.forEach((b, k) => { b.onclick = () => mo(k); b.addEventListener('mouseenter', () => rong.matches && mo(k)); });
+  tuChay(x, () => mo((i + 1) % o.length));
+}
 
-/* ---------- Vị trí trong ngày ---------- */
-let moc = [];
-const doMoc = () => { moc = canh.map((c) => c.offsetTop); moc.push(ghe.offsetTop); };
-const viTri = () => {
-  const y = scrollY; let i = 0;
-  while (i < moc.length - 2 && y >= moc[i + 1]) i++;
-  return i + kep((y - moc[i]) / (moc[i + 1] - moc[i]));
-};
-const mt = $('.mt'), tia = $('.tia'), nutGio = $$('.mat-troi button');
-let hienTai = -1, cho = false;
-function ve() {
-  cho = false;
-  const p = viTri(), q = Math.min(p, CUOI);
-  // Mặt trời: chưa mọc ở cảnh mở đầu, lên tới "Sáng" rồi đi dần sang "Phòng"
-  const x = kep(q - 1, 0, CUOI - 1) / (CUOI - 1), moc0 = em(kep(q)), rong = tia.offsetWidth;
-  mt.style.transform = `translate(${x * rong}px,${(1 - moc0) * 9}px) scale(${.35 + .65 * moc0})`;
-  mt.style.opacity = .7 + .3 * moc0;
-  tia.style.transform = `scaleX(${x})`;
-  if (!phim) lop.forEach((l, i) => {
-    const a = i === 0 ? 1 : em(kep((q - i + .72) / .5)), an = Math.abs(q - i) >= 1.02 && !(i < q && q - i < 1.02);
-    l.style.visibility = an ? 'hidden' : 'visible';
-    if (an) return;
-    l.style.opacity = a;
-    if (!itDong) l.style.transform = `translate3d(0,${(i - q) * 3}%,0) scale(${1.07 + .05 * Math.abs(q - i)})`;
+/* ---------- Đêm nhạc: trời tối rồi lên đèn ---------- */
+{
+  const s = $('#dem-nhac'), ct = $('#cong-tac'); let h1, h2, tuTay = false;
+  const den = (b) => {
+    clearTimeout(h1); clearTimeout(h2);
+    s.classList.toggle('toi', b); ct.setAttribute('aria-pressed', b); ct.textContent = b ? 'Tắt đèn' : 'Bật đèn';
+    if (b) h2 = setTimeout(() => s.classList.add('sang-den'), itDong ? 0 : 1300); else s.classList.remove('sang-den');
+  };
+  ct.onclick = () => { tuTay = true; den(!s.classList.contains('toi')); };
+  khiThay(s, (t) => { if (tuTay) return; clearTimeout(h1); if (t) h1 = setTimeout(() => den(true), 700); }, .35);
+}
+
+/* ---------- Thực đơn ---------- */
+{
+  const nut = $$('#thuc-don .nhom button'), nh = $$('[data-nh]'), tim = $('#tim-mon'); let i = 0;
+  const sach = (s) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd');
+  const mon = $$('.bang li').map((li) => [li, sach($('span', li).textContent)]);
+  const ve = () => {
+    const q = sach(tim.value.trim()); let co = 0;
+    mon.forEach(([li, t]) => { li.hidden = q && !t.includes(q); co += !li.hidden; });
+    nh.forEach((u, k) => { u.hidden = q ? !$('li:not([hidden])', u) : k !== i; });
+    bam(nut, q ? -1 : i); $('#khong-thay').hidden = co > 0;
+  };
+  nut.forEach((b, k) => b.onclick = () => { i = k; tim.value = ''; ve(); b.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' }); });
+  tim.oninput = ve;
+}
+
+/* ---------- Gợi ý ---------- */
+{
+  const nut = $$('[data-gy]'), g = $$('[data-g]');
+  nut.forEach((b, i) => b.onclick = () => { bam(nut, i); g.forEach((a, k) => a.hidden = k !== i); });
+}
+
+/* ---------- Phòng: từ trên cao bước vào từng góc ---------- */
+{
+  const nut = $$('[data-chon]'), ph = $$('.ph');
+  nut.forEach((b, i) => b.onclick = () => { bam(nut, i); ph.forEach((a, k) => a.hidden = k !== i); });
+  ph.forEach((a) => {
+    const h = $$('.hinh', a), goc = $$('.goc button', a), cham = $('.cham', a); let i = 0;
+    const vao = async (k) => { i = k; await tai(h[k]); if (i !== k) return; h.forEach((x, j) => x.classList.toggle('on', j === k)); bam(goc, k); cham?.classList.toggle('an', k > 0); };
+    $$('[data-goc]', a).forEach((b) => b.onclick = () => vao(+b.dataset.goc));
+    tuChay(a, () => vao((i + 1) % h.length));
   });
-  const i = phim ? Math.floor(p + .22) : Math.round(q);
-  const trongKhoang = !phim || p - i < .5 || i >= CUOI;
-  canh.forEach((c, k) => c.classList.toggle('on', k === i && trongKhoang));
-  document.body.classList.toggle('o-ghe', scrollY > moc[CUOI + 1] - innerHeight * .5);
-  const so = kep(i, 0, CUOI);
-  if (so !== hienTai) {
-    hienTai = so; taiLop(so); taiLop(so + 1);
-    nutGio.forEach((b, k) => { b.classList.toggle('nay', k + 1 === so); k + 1 === so ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current'); });
-  }
 }
-const goi = () => { if (!cho) { cho = true; requestAnimationFrame(ve); } };
-const toi = (i, cham) => {
-  const y = i > CUOI ? moc[CUOI + 1] : moc[kep(i, 0, CUOI)];
-  phim ? phim.cuon(y, cham) : scrollTo({ top: y, behavior: itDong ? 'instant' : 'smooth' });
-};
-addEventListener('scroll', goi, { passive: true });
-new ResizeObserver(() => { const i = Math.round(viTri()); doMoc(); if (dangChay) scrollTo({ top: moc[i], behavior: 'instant' }); goi(); }).observe(document.body);
 
-/* ---------- Xem nhanh 45 giây ---------- */
-const MOI_CANH = 8700, dk = $('#dieu-khien'), dung = $('#dung');
-let dangChay = false, tam = false, hen = 0, batDau = 0, conLai = 0, chan = 0;
-const henCanh = (ms) => { clearTimeout(hen); batDau = performance.now(); conLai = ms; hen = setTimeout(quaCanh, ms); };
-function quaCanh() {
-  const i = Math.round(Math.min(viTri(), CUOI));
-  if (i >= CUOI) { ketThuc(); toi(CUOI + 1); return; }
-  chan = performance.now() + 1800; toi(i + 1, true); if (!tam) henCanh(MOI_CANH);
-}
-function chay() {
-  dangChay = true; tam = false; goc.classList.add('chay'); dk.hidden = false; dung.textContent = 'Tạm dừng';
-  chan = performance.now() + 1500; toi(1, true); henCanh(MOI_CANH); dung.focus({ preventScroll: true });
-}
-function ketThuc() { if (!dangChay) return; dangChay = false; clearTimeout(hen); goc.classList.remove('chay'); dk.hidden = true; }
-function tamDung(b) {
-  if (!dangChay || b === tam) return; tam = b;
-  if (b) { clearTimeout(hen); conLai -= performance.now() - batDau; } else henCanh(Math.max(1200, conLai));
-  dung.textContent = b ? 'Chạy tiếp' : 'Tạm dừng';
-}
-$('#xem-nhanh').onclick = chay; dung.onclick = () => tamDung(!tam); $('#tiep').onclick = quaCanh; $('#thoat').onclick = ketThuc;
-// Khách tự cuộn thì trang nhường ngay; chạm vào ảnh thì tạm dừng.
-addEventListener('wheel', () => ketThuc(), { passive: true });
-addEventListener('touchmove', (e) => { if (!e.target.closest('dialog')) ketThuc(); }, { passive: true });
-canh.forEach((c) => c.addEventListener('click', (e) => { if (dangChay && !e.target.closest('button,a')) tamDung(!tam); }));
-document.addEventListener('visibilitychange', () => document.hidden && tamDung(true));
-
-/* ---------- Tấm trượt ---------- */
-const mo = (id, tuyChon = {}) => {
-  const d = document.getElementById(id); if (d.open) return;
-  tamDung(true); d.showModal(); history.pushState({ tam: id }, ''); phim?.khoa(true);
-  if (id === 'anh') taiAnh(d);
-  if (id === 'phong') chonPhong(tuyChon.phong ?? 0);
-  if (id === 'nhan') $$('.lua', d).forEach((a) => a.classList.toggle('chon', a.dataset.viec === tuyChon.chuDe));
-  $('.than', d).scrollTop = 0;
+/* ---------- Hộp thoại ---------- */
+const mo = (id, viec) => {
+  const d = document.getElementById(id); if (d.open) return; ngung();
+  d.showModal(); history.pushState({ hop: id }, ''); cuonMuot?.stop();
+  if (viec !== undefined) $$('[data-viec]', d).forEach((a) => { const c = a.dataset.viec === viec; a.classList.toggle('vang', c); a.classList.toggle('xanh', !c); });
 };
-const dong = (d) => { if (d.open) { d.close(); if (history.state?.tam) history.back(); } };
+const dong = (d) => { if (d.open) { d.close(); if (history.state?.hop) history.back(); } };
 addEventListener('popstate', () => $$('dialog[open]').forEach((d) => d.close()));
 $$('dialog').forEach((d) => {
   $('.dong', d).onclick = () => dong(d);
   d.addEventListener('cancel', (e) => { e.preventDefault(); dong(d); });
-  d.addEventListener('close', () => phim?.khoa(false));
+  d.addEventListener('close', () => cuonMuot?.start());
   d.addEventListener('click', (e) => e.target === d && dong(d));
-  // kéo xuống để đóng
-  const dau = $('.dau', d); let y0 = null;
-  dau.addEventListener('pointerdown', (e) => { if (goc.classList.contains('phim') || e.target.closest('button')) return; y0 = e.clientY; dau.setPointerCapture(e.pointerId); d.style.transition = 'none'; });
-  dau.addEventListener('pointermove', (e) => { if (y0 !== null) d.style.transform = `translateY(${Math.max(0, e.clientY - y0)}px)`; });
-  const tha = (e) => { if (y0 === null) return; const k = e.clientY - y0; y0 = null; d.style.transition = d.style.transform = ''; if (k > 110) dong(d); };
-  dau.addEventListener('pointerup', tha); dau.addEventListener('pointercancel', tha);
 });
-document.addEventListener('click', (e) => {
-  const t = e.target.closest('[data-toi]'), m = e.target.closest('[data-mo]');
-  if (t) { ketThuc(); toi(+t.dataset.toi); }
-  if (m) mo(m.dataset.mo, { phong: m.dataset.phong && +m.dataset.phong, chuDe: m.dataset.chuDe });
-});
+document.addEventListener('click', (e) => { const n = e.target.closest('[data-nhan]'), m = e.target.closest('[data-mo]'); if (n) mo('nhan', n.dataset.nhan); if (m) mo(m.dataset.mo); });
 
-/* ---------- Thực đơn ---------- */
+/* ---------- Tự xem cả trang: 3 giây mỗi phần ---------- */
+let cuonMuot = null, hen = 0, chang = 0, dangXem = false, tam = false;
+const CHANG = ['gioi-thieu', 'khong-gian', 'dem-nhac', 'thuc-don', 'goi-y', 'phong', 'hoi', 'ghe'].map((i) => document.getElementById(i)), tx = $('#tu-xem');
+const den = (el) => (cuonMuot ? cuonMuot.scrollTo(el, { offset: -76, duration: 1.1 }) : el.scrollIntoView({ behavior: itDong ? 'instant' : 'smooth' }));
+const tiep = () => { clearTimeout(hen); if (chang >= CHANG.length) return ngung(); den(CHANG[chang++]); if (!tam) hen = setTimeout(tiep, NHIP + 900); };
+function ngung() { if (!dangXem) return; dangXem = false; clearTimeout(hen); tx.hidden = true; goc.classList.remove('dang-xem'); }
+$('#xem-nhanh').onclick = () => { dangXem = true; tam = false; chang = 0; tx.hidden = false; goc.classList.add('dang-xem'); $('#tx-dung').textContent = 'Tạm dừng'; tiep(); };
+$('#tx-dung').onclick = (e) => { tam = !tam; clearTimeout(hen); e.target.textContent = tam ? 'Chạy tiếp' : 'Tạm dừng'; if (!tam) tiep(); };
+$('#tx-tiep').onclick = tiep; $('#tx-thoat').onclick = ngung;
+for (const x of ['wheel', 'touchmove']) addEventListener(x, ngung, { passive: true });
+
+/* ---------- Đầu trang ---------- */
 {
-  const than = $('#menu .than'), nut = $$('#menu .nhom button'), nh = $$('.nh'), tim = $('#tim-mon');
-  const sach = (s) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd');
-  const mon = $$('.nh li').map((li) => [li, sach($('span', li).textContent)]);
-  const chon = (i) => nut.forEach((b, k) => { const c = k === i; if (c && b.getAttribute('aria-pressed') !== 'true') b.parentNode.scrollTo({ left: b.offsetLeft - 22, behavior: 'smooth' }); b.setAttribute('aria-pressed', c); });
-  let khoa = 0;
-  nut.forEach((b, i) => b.onclick = () => { if (tim.value) { tim.value = ''; loc(); } chon(i); khoa = performance.now() + 700; than.scrollTo({ top: nh[i].offsetTop - than.offsetTop, behavior: itDong ? 'instant' : 'smooth' }); });
-  than.addEventListener('scroll', () => { if (performance.now() < khoa) return; let i = 0; nh.forEach((s, k) => { if (s.offsetTop - than.offsetTop <= than.scrollTop + 60) i = k; }); chon(i); }, { passive: true });
-  function loc() {
-    const q = sach(tim.value.trim()); let co = 0;
-    mon.forEach(([li, t]) => { const h = t.includes(q); li.hidden = !h; co += h; });
-    nh.forEach((s) => s.hidden = !$('li:not([hidden])', s)); $('#khong-thay').hidden = co > 0;
-  }
-  tim.oninput = loc;
+  const d = $('#dau'), ln = $$('#dau nav a');
+  new IntersectionObserver(([e]) => d.classList.toggle('dac', !e.isIntersecting), { rootMargin: '-90px 0px 0px' }).observe($('#mo-dau'));
+  const o = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) ln.forEach((a) => a.classList.toggle('nay', a.hash === '#' + e.target.id)); }), { rootMargin: '-45% 0px -50%' });
+  $$('main>section').forEach((s) => o.observe(s));
 }
 
-/* ---------- Phòng ---------- */
-const chonPhong = (i) => {
-  $$('#phong .nhom button').forEach((b, k) => b.setAttribute('aria-pressed', k === i));
-  $$('.ph').forEach((a, k) => { a.hidden = k !== i; if (k === i) { taiAnh(a); $('.dai', a).scrollLeft = 0; } });
-};
-$$('#phong .nhom button').forEach((b, i) => b.onclick = () => chonPhong(i));
-$$('.ph').forEach((a) => {
-  const dai = $('.dai', a), n = dai.children.length, dem = $('.dem', a);
-  const o = () => Math.round(dai.scrollLeft / (dai.children[1].offsetLeft - dai.children[0].offsetLeft));
-  const lat = (k) => { const i = (o() + k + n) % n; dai.scrollTo({ left: dai.children[i].offsetLeft - dai.children[0].offsetLeft, behavior: itDong ? 'instant' : 'smooth' }); };
-  dai.addEventListener('scroll', () => dem.textContent = `${o() + 1} / ${n}`, { passive: true });
-  $$('[data-lat]', a).forEach((b) => b.onclick = () => lat(+b.dataset.lat));
-  dai.onkeydown = (e) => { const k = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (k) { e.preventDefault(); lat(k); } };
-});
-
-/* ---------- Thông tin theo ngày giờ ---------- */
+/* ---------- Thông tin theo ngày ---------- */
 {
   const nay = Date.now(), het = (s) => nay >= Date.parse(s);
   const gio = +new Intl.DateTimeFormat('en', { hour: 'numeric', hourCycle: 'h23', timeZone: 'Asia/Ho_Chi_Minh' }).format(nay);
-  $('#trang-thai').textContent = !het(quan.moBanThu) ? 'Mở bán thử từ Thứ Bảy 26/12'
-    : gio >= quan.gioMo && gio < quan.gioDong ? 'Đang mở cửa đến 22:00' : 'Mở cửa lại lúc 06:00';
+  $('#trang-thai').textContent = !het(quan.moBanThu) ? 'Mở bán thử từ Thứ Bảy 26/12.' : gio >= quan.gioMo && gio < quan.gioDong ? 'Quán đang mở cửa, đến 22:00.' : 'Quán mở lại lúc 06:00.';
   if (het(quan.demNhac.het)) $('#ve-nhac').hidden = true;
-  if (het(quan.uuDai.het)) $('#ve-uu-dai').hidden = true;
+  if (het(quan.noel.het)) $('#ve-noel').hidden = true;
+  if (het(quan.uuDai.het)) { $('#ve-uu-dai').hidden = true; $$('[data-giam]').forEach((x) => { x.hidden = true; const t = $('[data-tong]', x.parentNode); t.textContent = t.dataset.tong + 'K'; }); }
   if (het(quan.menuHetHan)) $('#gia-ghi-chu').textContent = 'Giá đang được cập nhật cho năm mới, bạn nhắn quán để hỏi giá mới nhất nhé.';
 }
 {
   const b = $('#chu-lon'), dat = (c) => { goc.classList.toggle('chu-lon', c); b.setAttribute('aria-pressed', c); b.textContent = c ? 'Chữ thường' : 'Chữ lớn'; };
   dat(goc.classList.contains('chu-lon'));
-  b.onclick = () => { const c = !goc.classList.contains('chu-lon'); dat(c); try { localStorage.chuLon = c ? '1' : '0'; } catch {} requestAnimationFrame(() => { doMoc(); toi(CUOI + 1); }); };
+  b.onclick = () => { const c = !goc.classList.contains('chu-lon'); dat(c); try { localStorage.chuLon = c ? '1' : '0'; } catch {} };
 }
+$('#chep').onclick = async (e) => { try { await navigator.clipboard.writeText($('#dia-chi').textContent); e.target.textContent = 'Đã chép'; } catch { getSelection().selectAllChildren($('#dia-chi')); e.target.textContent = 'Đã chọn, bấm giữ để chép'; } setTimeout(() => { e.target.textContent = 'Chép địa chỉ'; }, 2500); };
 
-/* ---------- Khởi động ---------- */
-history.scrollRestoration = 'manual';
-doMoc(); lop[0].dataset.xong = 1; ve();
-if (goc.classList.contains('phim')) {
-  import('./cinema.js').then((m) => m.default({ toi, goi, viTri, CUOI, lop, taiLop, phong, ketThuc, dangChay: () => dangChay }))
-    .then((x) => { phim = x; doMoc(); ve(); })
-    .catch((e) => { console.error(e); goc.classList.remove('phim', 'mo-man'); doMoc(); ve(); });
-}
-const nap = async () => { for (let i = 1; i <= CUOI; i++) await taiLop(i); };
-document.readyState === 'complete' ? nap() : addEventListener('load', nap);
+/* ---------- Máy bàn: cuộn mượt ---------- */
+if (!itDong && matchMedia('(min-width:1024px) and (pointer:fine)').matches) import('lenis').then(({ default: Lenis }) => { goc.style.scrollBehavior = 'auto'; cuonMuot = new Lenis({ autoRaf: true, lerp: .11, anchors: { offset: -76 } }); });

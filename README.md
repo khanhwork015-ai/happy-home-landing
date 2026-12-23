@@ -1,6 +1,6 @@
 # Happy Home Hotel & Coffee – landing page
 
-Trang một mặt kể "Một ngày ở Happy Home", mobile trước, máy bàn có bản điện ảnh.
+Trang một mặt kể "Một ngày ở Happy Home", mobile trước, ảnh nhiều cỡ theo từng màn hình.
 
 ## Chạy
 
@@ -16,8 +16,9 @@ Trang một mặt kể "Một ngày ở Happy Home", mobile trước, máy bàn 
 | --- | --- |
 | Giá, món | `src/data/menu.json` |
 | Hotline, địa chỉ, ưu đãi, đêm nhạc, ngày hết hạn | `src/data/quan.json` |
-| Phòng | `src/data/phong.json` |
-| Câu chữ từng cảnh | `src/pages/index.astro` (mảng `canh`) |
+| Phòng và các chấm trên hình nhìn từ trên | `src/data/phong.json` |
+| Gợi ý "Hôm nay bạn đi với ai" | `src/data/goi-y.json` |
+| Câu chữ các phần, hỏi đáp | `src/pages/index.astro` |
 
 `hotline` để trống thì trang tự ghi "Sắp có". Ưu đãi và đêm nhạc tự ẩn khi qua ngày `het`.
 

@@ -1,7 +1,157 @@
 [
- {"id":"vip2","ten":"Phòng VIP 2","moTa":"Một giường lớn, góc ngồi nhìn ra cửa kính, bếp riêng và phòng tắm có bồn.","co":["Giường lớn","Bếp riêng","Bàn ăn","Bồn tắm"],"anh":6},
- {"id":"vip1","ten":"Phòng VIP 1","moTa":"Hai giường, phòng ăn tách riêng, bếp đầy đủ. Hợp cho gia đình.","co":["Hai giường","Phòng ăn riêng","Bếp riêng","Tủ lạnh"],"anh":6},
- {"id":"doi","ten":"Phòng đôi","moTa":"Hai giường, bàn ăn và ghế đọc sách, có bếp trong phòng.","co":["Hai giường","Bếp riêng","Bàn ăn","Tivi"],"anh":4},
- {"id":"don","ten":"Phòng đơn","moTa":"Năm phòng với nhiều cách bài trí, tông gỗ và be, có bàn trang điểm.","co":["Bàn trang điểm","Tủ áo","Tivi","Phòng tắm kính"],"anh":6},
- {"id":"hop","ten":"Phòng họp","moTa":"Hai phòng họp ở tầng 4, bàn dài và màn hình lớn.","co":["Tầng 4","Bàn họp dài","Màn hình lớn"],"anh":3}
+ {
+  "id": "vip2",
+  "ten": "Phòng VIP 2",
+  "moTa": "Một giường lớn, góc ngồi cạnh cửa kính, bếp và bàn ăn riêng.",
+  "diem": [
+   [
+    "Giường lớn",
+    40,
+    37,
+    1
+   ],
+   [
+    "Góc ngồi",
+    52,
+    36,
+    2
+   ],
+   [
+    "Bàn ăn",
+    63,
+    62,
+    3
+   ],
+   [
+    "Bếp",
+    53.5,
+    73,
+    4
+   ],
+   [
+    "Bồn tắm",
+    47.5,
+    64,
+    5
+   ]
+  ]
+ },
+ {
+  "id": "vip1",
+  "ten": "Phòng VIP 1",
+  "moTa": "Hai giường và phòng ăn tách riêng, hợp cho gia đình.",
+  "diem": [
+   [
+    "Hai giường",
+    69,
+    42,
+    1
+   ],
+   [
+    "Bàn trà",
+    47,
+    41,
+    2
+   ],
+   [
+    "Phòng ăn",
+    35,
+    42,
+    3
+   ],
+   [
+    "Bếp",
+    48,
+    77,
+    4
+   ],
+   [
+    "Phòng tắm",
+    66,
+    76,
+    5
+   ]
+  ]
+ },
+ {
+  "id": "doi",
+  "ten": "Phòng đôi",
+  "moTa": "Hai giường, bàn ăn cạnh ghế đọc sách, có bếp trong phòng.",
+  "diem": [
+   [
+    "Hai giường",
+    62.5,
+    49,
+    1
+   ],
+   [
+    "Bàn ăn, ghế đọc",
+    65,
+    81,
+    2
+   ],
+   [
+    "Bếp",
+    27,
+    87,
+    3
+   ]
+  ]
+ },
+ {
+  "id": "don",
+  "ten": "Phòng đơn",
+  "moTa": "Năm phòng, bốn kiểu bài trí tông gỗ và be.",
+  "diem": [
+   [
+    "Phòng 5",
+    0,
+    0,
+    1
+   ],
+   [
+    "Phòng 2 và 3",
+    0,
+    0,
+    2
+   ],
+   [
+    "Phòng 1",
+    0,
+    0,
+    3
+   ],
+   [
+    "Phòng 4",
+    0,
+    0,
+    4
+   ],
+   [
+    "Góc cửa sổ",
+    0,
+    0,
+    5
+   ]
+  ]
+ },
+ {
+  "id": "hop",
+  "ten": "Phòng họp",
+  "moTa": "Hai phòng ở tầng 4, bàn dài, màn hình lớn.",
+  "diem": [
+   [
+    "Phòng họp 1",
+    29,
+    34,
+    1
+   ],
+   [
+    "Phòng họp 2",
+    70,
+    80,
+    2
+   ]
+  ]
+ }
 ]

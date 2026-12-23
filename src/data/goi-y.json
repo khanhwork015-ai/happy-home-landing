@@ -1,0 +1,74 @@
+[
+ {
+  "id": "minh",
+  "ten": "Ngồi một mình",
+  "cho": "Hành lang tầng hai nhà gỗ",
+  "moTa": "Yên hơn dưới sân, nhìn xuống cả khu vườn.",
+  "mon": [
+   [
+    "Cà phê kem muối",
+    30,
+    1
+   ]
+  ],
+  "anh": "sk5"
+ },
+ {
+  "id": "ban",
+  "ten": "Hẹn bạn bè",
+  "cho": "Bàn dù xanh ngoài sân",
+  "moTa": "Bàn bốn người dưới bóng cây, thoáng và dễ chụp ảnh.",
+  "mon": [
+   [
+    "Trà trái cây",
+    35,
+    4
+   ]
+  ],
+  "uuDai": true,
+  "anh": "sk2"
+ },
+ {
+  "id": "nha",
+  "ten": "Cả nhà ăn sáng",
+  "cho": "Nhà gỗ tầng trệt",
+  "moTa": "Mở từ 06:00, có mái che, người lớn tuổi không phải lên cầu thang.",
+  "mon": [
+   [
+    "Phở gà thường",
+    40,
+    2
+   ],
+   [
+    "Hủ tiếu xương nhỏ",
+    25,
+    1
+   ],
+   [
+    "Cà phê đá",
+    18,
+    2
+   ]
+  ],
+  "anh": "sk3"
+ },
+ {
+  "id": "viec",
+  "ten": "Làm việc, gặp khách",
+  "cho": "Bàn trong nhà gỗ",
+  "moTa": "Bàn gỗ lớn đủ chỗ để máy tính và giấy tờ.",
+  "mon": [
+   [
+    "Bạc xỉu đá",
+    20,
+    1
+   ],
+   [
+    "Bánh mì ốp la + pate",
+    25,
+    1
+   ]
+  ],
+  "anh": "sk4"
+ }
+]

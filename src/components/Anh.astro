@@ -1,0 +1,13 @@
+---
+// Ảnh nhiều cỡ: AVIF theo bề rộng thật, WebP dự phòng. `doc` là bản dọc cho điện thoại.
+import kho from '../data/anh.json';
+const { ten, alt = '', sizes = '100vw', doc, tre = true, ...khac } = Astro.props;
+const bo = (t) => kho[t].ws.map((w) => `img/${t}-${w}.avif ${w}w`).join(', ');
+const W = kho[ten].ws.at(-1);
+const s = tre ? 'data-srcset' : 'srcset';
+---
+<picture {...khac}>
+  {doc && <source media="(max-aspect-ratio: 1/1)" type="image/avif" {...{ [s]: bo(doc) }} sizes="100vw" />}
+  <source type="image/avif" {...{ [s]: bo(ten) }} sizes={sizes} />
+  <img {...(tre ? { 'data-src': `img/${ten}.webp` } : { src: `img/${ten}.webp`, fetchpriority: 'high' })} alt={alt} width={W} height={Math.round(W / kho[ten].r)} decoding="async" />
+</picture>
