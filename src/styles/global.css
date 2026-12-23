@@ -128,12 +128,12 @@ h1{font-size:clamp(2.7rem,12.4vw,4.4rem);line-height:1.02;min-height:2.04em;disp
 .day button{height:clamp(170px,25vw,470px);aspect-ratio:3/4;border-radius:var(--r);overflow:clip;flex:none}.day .l{aspect-ratio:4/3}.day picture,.day img{height:100%}.day img{object-fit:cover;transition:transform .8s var(--cong)}.day button:hover img{transform:scale(1.05)}
 
 /* Đêm nhạc: từ ngày sang đêm */
-#dem-nhac{background:#dfe9f0;transition:background-color 1.6s,color 1.2s}
-#dem-nhac.toi{background:var(--dem);color:#fff}
+#dem-nhac{--toi:0;background:color-mix(in oklab,var(--dem) calc(var(--toi)*100%),color-mix(in oklab,#8d6c90 min(100%,calc(var(--toi)*180%)),#dfe9f0));transition:color .35s}
+#dem-nhac.dem{color:#fff}
 .nha{position:relative;border-radius:var(--r);overflow:clip;margin-bottom:28px}
-.nha picture+picture{position:absolute;inset:0;opacity:0;transition:opacity 1.6s}
-.nha .den{transition-duration:.25s}
-.toi .tat{opacity:1}.sang-den .den{opacity:1;animation:chop 1.1s linear}
+.nha picture+picture{position:absolute;inset:0}
+.nha .tat{opacity:var(--toi)}.nha .den{opacity:0;transition:opacity .25s}
+.sang-den .den{opacity:1;animation:chop 1.1s linear}
 @keyframes chop{0%,12%,30%{opacity:0}6%,20%,44%{opacity:.75}24%{opacity:.2}50%{opacity:.35}60%,100%{opacity:1}}
 #dem-nhac .nd{display:grid;gap:18px}
 .ve{display:grid;gap:10px}.ve li{padding:14px 18px;border-radius:var(--r);box-shadow:inset 0 0 0 1.5px currentColor}

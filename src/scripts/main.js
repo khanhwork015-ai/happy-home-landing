@@ -92,16 +92,20 @@ const toiGy = (i) => {
 nutGy.forEach((b, i) => b.onclick = () => toiGy(i));
 rayGy.addEventListener('focusin', (e) => { const i = [...rayGy.children].findIndex((a) => a.contains(e.target)); if (ghimGy() && nutGy[i].getAttribute('aria-pressed') !== 'true') { $('.ghim', goiY).scrollLeft = 0; toiGy(i); } });
 
-/* ---------- Đêm nhạc: trời tối rồi lên đèn ---------- */
+/* ---------- Đêm nhạc: trời tối theo tay cuộn, hình nhà tới giữa màn hình thì tối hẳn và lên đèn ---------- */
 {
-  const s = $('#dem-nhac'), ct = $('#cong-tac'); let h1, h2, tuTay = false;
-  const den = (b) => {
-    clearTimeout(h1); clearTimeout(h2);
-    s.classList.toggle('toi', b); ct.setAttribute('aria-pressed', b); ct.textContent = b ? 'Tắt đèn' : 'Bật đèn';
-    if (b) h2 = setTimeout(() => s.classList.add('sang-den'), itDong ? 0 : 1300); else s.classList.remove('sang-den');
+  const s = $('#dem-nhac'), nha = $('.nha', s), ct = $('#cong-tac'); let sang = null, tay = null;
+  const den = (b) => { if (b === sang) return; sang = b; s.classList.toggle('sang-den', b); ct.setAttribute('aria-pressed', b); ct.textContent = b ? 'Tắt đèn' : 'Bật đèn'; };
+  const ve = () => {
+    const r = s.getBoundingClientRect(); if (r.top > innerHeight * 1.2) { s.style.setProperty('--toi', 0); s.classList.remove('dem'); tay = null; den(false); return; }
+    const n = nha.getBoundingClientRect(), giua = n.top + n.height / 2, xa = giua - r.top + innerHeight / 2; // quãng đường từ lúc ló ra tới giữa màn
+    const p = kep(1 - (giua - innerHeight / 2) / xa), t = itDong ? 1 : em(kep((p - .3) / .64));
+    s.style.setProperty('--toi', t.toFixed(3)); s.classList.toggle('dem', t > .28);
+    if (t < .7) tay = null; // cuộn ngược lên trời sáng lại, đèn tự tắt
+    den(tay ?? (t >= .985 || (sang && t > .8)));
   };
-  ct.onclick = () => { tuTay = true; den(!s.classList.contains('toi')); };
-  khiThay(s, (t) => { if (tuTay) return; clearTimeout(h1); if (t) h1 = setTimeout(() => den(true), 700); }, .35);
+  ct.onclick = () => { tay = !sang; den(tay); };
+  addEventListener('scroll', () => requestAnimationFrame(ve), { passive: true }); addEventListener('resize', ve); addEventListener('load', ve); ve();
 }
 
 /* ---------- Thực đơn ---------- */
