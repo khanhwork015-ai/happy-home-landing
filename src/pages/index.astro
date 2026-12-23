@@ -11,20 +11,23 @@ import phong from '../data/phong.json';
 import goiY from '../data/goi-y.json';
 
 const canh = [
-  ['06:00', 'Mở cửa', 'Sân vườn sáng sớm, nắng còn dịu, trời còn mát.'],
-  ['07:00', 'Ăn sáng', 'Phở gà, hủ tiếu xương nóng, tô nhỏ từ 25K.'],
-  ['11:00', 'Nghỉ trưa', 'Vườn nhiều bóng cây, uống ly trà trái cây 35K.'],
-  ['16:00', 'Chiều', 'Nắng dịu, lên nhà gỗ ngồi cà phê từ 18K.'],
-  ['19:00', 'Đêm nhạc', 'Nhà gỗ lên đèn, có live band và saxophone.'],
-  ['22:00', 'Phòng nghỉ', 'Khu lưu trú ngay trong quán, đang hoàn thiện.'],
+  // giờ, tên, tiêu đề, mô tả, chữ trên nút, đích đến, nhóm món
+  ['06:00', 'Mở cửa', 'Một ngày ở Happy Home', 'Sân vườn sáng sớm, nắng còn dịu, trời còn mát.', 'Xem thực đơn', 'thuc-don', 0],
+  ['07:00', 'Ăn sáng', 'Sáng, tô phở gà nóng', 'Phở gà, hủ tiếu xương, bánh mì ốp la. Tô nhỏ từ 25K.', 'Xem món sáng', 'thuc-don', 1],
+  ['11:00', 'Nghỉ trưa', 'Trưa, ngồi dưới bóng cây', 'Vườn nhiều cây, gọi ly trà trái cây 35K rồi nghỉ một lát.', 'Xem trà trái cây', 'thuc-don', 2],
+  ['16:00', 'Chiều', 'Chiều, cà phê nhà gỗ', 'Nắng dịu lại, lên tầng hai ngồi cà phê từ 18K.', 'Đi một vòng quán', 'khong-gian'],
+  ['19:00', 'Đêm nhạc', 'Tối, lên đèn nghe nhạc', 'Thứ Bảy 26/12 có live band, ca sĩ và saxophone.', 'Xem đêm nhạc', 'dem-nhac'],
+  ['22:00', 'Phòng nghỉ', 'Đêm, về phòng nghỉ', 'Phòng VIP, phòng đôi, phòng đơn, đang hoàn thiện.', 'Xem các phòng', 'phong'],
 ];
 const khongGian = [
-  ['sk1', 'Sân vườn', 'Cây cảnh lớn trồng giữa sân, lối đi lát gạch rộng.'],
-  ['sk2', 'Bàn dù xanh', 'Bàn bốn người ngoài trời, che dù và bóng cây.'],
-  ['sk3', 'Nhà gỗ hai tầng', 'Cột gỗ, mái ngói đỏ, thoáng bốn phía.'],
-  ['sk4', 'Cầu thang gỗ', 'Bậc rộng, trụ chạm hoa sen, lối lên tầng hai.'],
-  ['sk5', 'Hành lang tầng hai', 'Ngồi sát lan can, nhìn xuống cả khu vườn.'],
-  ['sk6', 'Sảnh khách sạn', 'Quả cầu đá đặt giữa hồ nước, cây xanh bên trên.'],
+  ['cong', 'Cổng quán', 'Thấy bảng gỗ Happy Home Coffee là tới nơi.', 'nam'],
+  ['sk1', 'Sân vườn', 'Cây cảnh lớn trồng giữa sân, lối đi lát gạch rộng.', 'cao'],
+  ['sk2', 'Bàn dù xanh', 'Bàn bốn người ngoài trời, che dù và bóng cây.', 'thap'],
+  ['ban-san', 'Bàn nhìn ra đường', 'Chiều mát, ngồi giữa hai gốc cây lớn.', 'nam'],
+  ['sk3', 'Nhà gỗ hai tầng', 'Cột gỗ, mái ngói đỏ, thoáng bốn phía.', 'cao'],
+  ['sk4', 'Cầu thang gỗ', 'Bậc rộng, trụ chạm hoa sen, lối lên tầng hai.', 'thap'],
+  ['sk5', 'Hành lang tầng hai', 'Ngồi sát lan can, nhìn xuống cả khu vườn.', 'cao'],
+  ['sk6', 'Sảnh khách sạn', 'Quả cầu đá đặt giữa hồ nước, cây xanh bên trên.', 'thap'],
 ];
 const hoi = [
   ['Quán mở cửa lúc mấy giờ?', 'Từ 06:00 đến 22:00, tất cả các ngày trong tuần.'],
@@ -38,7 +41,6 @@ const anhQuan = [['Bàn ngoài sân buổi chiều','l'],['Cây cảnh giữa s�
 const nav = [['gioi-thieu', 'Về quán'], ['thuc-don', 'Thực đơn'], ['dem-nhac', 'Đêm nhạc'], ['phong', 'Phòng nghỉ'], ['ghe', 'Chỉ đường']];
 const mota = 'Cà phê sân vườn, nhà gỗ hai tầng, đêm nhạc cuối tuần và phòng nghỉ tại KĐT Happy Home, Cà Mau. Mở cửa 06:00 đến 22:00.';
 const ld = { '@context': 'https://schema.org', '@type': 'CafeOrCoffeeShop', name: quan.ten, address: quan.diaChi, openingHours: 'Mo-Su 06:00-22:00', url: quan.facebook, hasMap: quan.banDo, geo: { '@type': 'GeoCoordinates', latitude: 9.188399, longitude: 105.178577 } };
-const icon = { phong: 'M3 18v-6h18v6M3 15h18M5 12V7h14v5M9 12v-2h6v2', menu: 'M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM17 10h2a2 2 0 0 1 0 5h-2M8 3v3M12 3v3', duong: 'M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11zM12 7.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5', nhan: 'M4 5h16v11H11l-5 4v-4H4z' };
 const nhanTin = (m) => `${quan.messenger}?text=${encodeURIComponent('Chào Happy Home, ' + m)}`;
 const thuong = (s) => s.toLowerCase().replace('vip', 'VIP');
 const bo = (t) => kho[t].ws.map((w) => `img/${t}-${w}.avif ${w}w`).join(', ');
@@ -60,7 +62,7 @@ const bo = (t) => kho[t].ws.map((w) => `img/${t}-${w}.avif ${w}w`).join(', ');
 <link rel="preload" as="image" type="image/avif" imagesrcset={bo('h1')} imagesizes="100vw" media="(min-aspect-ratio: 1000001/1000000)" fetchpriority="high" />
 <link rel="preload" as="image" type="image/avif" imagesrcset={bo('v1')} imagesizes="100vw" media="(max-aspect-ratio: 1/1)" fetchpriority="high" />
 <script type="application/ld+json" set:html={JSON.stringify(ld)} />
-<script is:inline>document.documentElement.classList.add('js');try{if(localStorage.chuLon==='1')document.documentElement.classList.add('chu-lon')}catch{}</script>
+<script is:inline>document.documentElement.classList.add('js');try{const c=localStorage.coChu;if(c==='lon')document.documentElement.classList.add('chu-lon');if(c==='nho')document.documentElement.classList.add('chu-nho')}catch{}</script>
 </head>
 <body>
 <a class="bo-qua" href="#gioi-thieu">Tới nội dung</a>
@@ -68,8 +70,9 @@ const bo = (t) => kho[t].ws.map((w) => `img/${t}-${w}.avif ${w}w`).join(', ');
   <div class="khuon">
     <a class="logo" href="#mo-dau" aria-label="Happy Home Hotel & Coffee, về đầu trang"><i class="bt" style="--m:url(img/bieu-tuong.webp)"></i><i class="lc" style="--m:url(img/chu.webp)"></i></a>
     <nav aria-label="Trang">{nav.map(([id, t]) => <a href={`#${id}`}>{t}</a>)}</nav>
-    <button class="chu-to" id="chu-lon" aria-pressed="false">Chữ lớn</button>
+    <div class="co-chu" role="group" aria-label="Cỡ chữ">{[['nho', 'Nhỏ'], ['vua', 'Thường'], ['lon', 'Lớn']].map(([k, t]) => <button data-co={k} aria-pressed={k === 'vua' ? 'true' : 'false'} title={`Chữ ${t.toLowerCase()}`}><i aria-hidden="true">A</i><span>{t}</span></button>)}</div>
     <button class="nut vang" data-nhan="ban">Nhắn giữ bàn</button>
+    <button class="nut-menu" data-mo="menu-chinh" aria-haspopup="dialog"><i aria-hidden="true"></i>Menu</button>
   </div>
 </header>
 
@@ -77,9 +80,9 @@ const bo = (t) => kho[t].ws.map((w) => `img/${t}-${w}.avif ${w}w`).join(', ');
 <section id="mo-dau" aria-label="Một ngày ở Happy Home">
   <div class="phim" aria-hidden="true">{canh.map((_, i) => <Anh ten={`h${i + 1}`} doc={`v${i + 1}`} tre={i > 0} class={i ? 'c' : 'c on'} />)}</div>
   <div class="khuon">
-    <h1>Một ngày ở Happy Home</h1>
-    <p class="loi" id="loi">{canh[0][2]}</p>
-    <div class="cap-nut"><a class="nut vang" href="#thuc-don">Xem thực đơn</a><button class="nut kinh" id="xem-nhanh">Tự xem cả trang</button></div>
+    <h1 id="tieu-de"><span class="dong-tua">{canh[0][2]}</span></h1>
+    <p class="loi" id="loi">{canh[0][3]}</p>
+    <div class="cap-nut"><a class="nut vang" id="nut-canh" href="#thuc-don">{canh[0][4]}</a><button class="nut kinh" id="xem-nhanh">Tự xem cả trang</button></div>
     <div class="gio" role="group" aria-label="Các cảnh trong ngày">
       {canh.map(([g, t], i) => <button aria-pressed={i === 0 ? 'true' : 'false'}><i></i><b>{g}</b><span>{t}</span></button>)}
     </div>
@@ -103,10 +106,15 @@ const bo = (t) => kho[t].ws.map((w) => `img/${t}-${w}.avif ${w}w`).join(', ');
   <Anh ten="vuon" alt="Gốc cây cảnh lớn và bồn hoa trước nhà gỗ hai tầng" sizes="(min-width:1024px) 90vw, 100vw" class="rong troi" />
 </section>
 
-<section id="khong-gian" class="khuon">
-  <div class="tua"><h2>Chọn chỗ ngồi bạn thích</h2><button class="nut vien" data-mo="anh">Xem tất cả ảnh</button></div>
-  <div class="xep" data-tu-chay>
-    {khongGian.map(([a, t, m], i) => <button class={i ? 'o' : 'o on'} aria-expanded={i ? 'false' : 'true'}><Anh ten={a} alt="" sizes="(min-width:1024px) 38vw, 82vw" /><span class="nhan"><b>{t}</b><span>{m}</span></span></button>)}
+<section id="khong-gian" class="ngang">
+  <div class="khuon tua-nho"><h2>Đi một vòng quanh quán</h2><p>Vuốt ngang để đi từ cổng vào sân, lên nhà gỗ.</p></div>
+  <div class="ghim">
+    <div class="ray">
+      <div class="mo-ray"><h2>Đi một vòng quanh quán</h2><p>Từ cổng vào sân, lên nhà gỗ rồi qua sảnh khách sạn.</p><p class="moi">Cứ cuộn xuống, hình sẽ chạy ngang</p></div>
+      {khongGian.map(([a, t, m, k]) => <figure class={k}><div class="khung"><Anh ten={a} alt={t} sizes={k === 'nam' ? '(min-width:1024px) 62vw, 82vw' : '(min-width:1024px) 30vw, 82vw'} /></div><figcaption><b>{t}</b><span>{m}</span></figcaption></figure>)}
+      <div class="ket-ray"><h3>Còn nhiều góc nữa</h3><button class="nut xanh" data-mo="anh">Xem tất cả ảnh</button></div>
+    </div>
+    <div class="vach" aria-hidden="true"><i></i></div>
   </div>
 </section>
 
@@ -143,13 +151,14 @@ const bo = (t) => kho[t].ws.map((w) => `img/${t}-${w}.avif ${w}w`).join(', ');
   </div>
 </section>
 
-<section id="goi-y" class="khuon">
-  <h2>Hôm nay bạn đi với ai?</h2>
-  <div class="hoi-ai" role="group" aria-label="Bạn đi với ai">{goiY.map((g, i) => <button data-gy={i} aria-pressed={i === 0 ? 'true' : 'false'}>{g.ten}</button>)}</div>
-  {goiY.map((g, i) => {
+<section id="goi-y" class="ngang">
+  <div class="ghim">
+  <div class="khuon"><h2>Hôm nay bạn đi với ai?</h2>
+  <div class="hoi-ai" role="group" aria-label="Bạn đi với ai">{goiY.map((g, i) => <button data-gy={i} aria-pressed={i === 0 ? 'true' : 'false'}>{g.ten}</button>)}</div></div>
+  <div class="ray">{goiY.map((g, i) => {
     const tong = g.mon.reduce((s, [, k, n]) => s + k * n, 0);
     return (
-    <article class="gy" data-g={i} hidden={i > 0}>
+    <article class="gy" data-g={i}>
       <Anh ten={g.anh} alt={g.cho} sizes="(min-width:1024px) 45vw, 100vw" />
       <div>
         <h3>{g.cho}</h3><p>{g.moTa}</p>
@@ -159,7 +168,8 @@ const bo = (t) => kho[t].ws.map((w) => `img/${t}-${w}.avif ${w}w`).join(', ');
         <a class="nut xanh" target="_blank" rel="noopener" href={nhanTin(`mình muốn giữ bàn: ${g.cho.toLowerCase()}.`)}>Nhắn giữ chỗ này</a>
       </div>
     </article>);
-  })}
+  })}</div>
+  </div>
 </section>
 
 <section id="phong">
@@ -183,6 +193,10 @@ const bo = (t) => kho[t].ws.map((w) => `img/${t}-${w}.avif ${w}w`).join(', ');
       </article>);
     })}
   </div>
+</section>
+
+<section id="dai-anh" aria-label="Ảnh quán">
+  {[[0, 6], [6, 12]].map(([x, y]) => <div class="day">{anhQuan.slice(x, y).map(([t, k], i) => <button data-mo="anh" class={k} aria-label={`Xem ảnh ${t}`}><Anh ten={`g${x + i + 1}`} sizes="(min-width:1024px) 34vw, 70vw" /></button>)}</div>)}
 </section>
 
 <section id="hoi" class="khuon">
@@ -211,14 +225,17 @@ const bo = (t) => kho[t].ws.map((w) => `img/${t}-${w}.avif ${w}w`).join(', ');
   <p class="ghi-chu">Bản demo để xem thử</p>
 </div></footer>
 
-<nav class="duoi" aria-label="Menu chính">
-  <a href="#phong"><svg viewBox="0 0 24 24" aria-hidden="true"><path d={icon.phong} /></svg>Phòng</a>
-  <a href="#thuc-don"><svg viewBox="0 0 24 24" aria-hidden="true"><path d={icon.menu} /></svg>Thực đơn</a>
-  <a href={quan.banDo} target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d={icon.duong} /></svg>Chỉ đường</a>
-  <button data-nhan=""><svg viewBox="0 0 24 24" aria-hidden="true"><path d={icon.nhan} /></svg>Nhắn tin</button>
-</nav>
 <div class="tu-xem" id="tu-xem" hidden><button class="nut kinh" id="tx-dung">Tạm dừng</button><button class="nut vang" id="tx-tiep">Tiếp theo</button><button class="nut kinh" id="tx-thoat">Thoát</button></div>
 
+<dialog id="menu-chinh" aria-labelledby="t-menu">
+  <div class="dd"><h2 id="t-menu">Menu</h2><button class="nut vien dong">Đóng</button></div>
+  <div class="than" tabindex="-1">
+    <nav aria-label="Các phần trong trang">{[['gioi-thieu', 'Về quán'], ['khong-gian', 'Đi một vòng quán'], ['dem-nhac', 'Đêm nhạc'], ['thuc-don', 'Thực đơn'], ['phong', 'Phòng nghỉ'], ['ghe', 'Chỉ đường']].map(([id, t]) => <a href={`#${id}`}>{t}</a>)}</nav>
+    <p class="nhan-co">Cỡ chữ</p>
+    <div class="co-chu" role="group" aria-label="Cỡ chữ">{[['nho', 'Nhỏ'], ['vua', 'Thường'], ['lon', 'Lớn']].map(([k, t]) => <button data-co={k} aria-pressed={k === 'vua' ? 'true' : 'false'} title={`Chữ ${t.toLowerCase()}`}><i aria-hidden="true">A</i><span>{t}</span></button>)}</div>
+    <button class="nut vang" data-nhan="ban">Nhắn giữ bàn</button>
+  </div>
+</dialog>
 <dialog id="anh" aria-labelledby="t-anh">
   <div class="dd"><h2 id="t-anh">Ảnh quán</h2><button class="nut vien dong">Đóng</button></div>
   <div class="than luoi" tabindex="-1">{anhQuan.map(([t, k], i) => <figure class={k}><Anh ten={`g${i + 1}`} alt={t} sizes="(min-width:1024px) 30vw, 90vw" /><figcaption>{t}</figcaption></figure>)}</div>
@@ -231,7 +248,7 @@ const bo = (t) => kho[t].ws.map((w) => `img/${t}-${w}.avif ${w}w`).join(', ');
     <p class="goi"><b>Gọi hotline</b><span>{quan.hotline || 'Sắp có'}</span></p>
   </div>
 </dialog>
-<script type="application/json" id="du-lieu" set:html={JSON.stringify({ quan, loi: canh.map((c) => c[2]) })} />
+<script type="application/json" id="du-lieu" set:html={JSON.stringify({ quan, canh: canh.map((c) => c.slice(2)) })} />
 <script>import '../scripts/main.js';</script>
 </body>
 </html>
