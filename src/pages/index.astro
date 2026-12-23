@@ -58,7 +58,9 @@ const bo = (t) => kho[t].ws.map((w) => `img/${t}-${w}.avif ${w}w`).join(', ');
 <meta property="og:description" content={mota} />
 <meta property="og:image" content="https://khanhwork015-ai.github.io/happy-home-landing/og.jpg" />
 <meta property="og:type" content="website" />
-<link rel="icon" href="icon.png" />
+<link rel="icon" type="image/png" href="icon-sang.png" id="icon" />
+<link rel="apple-touch-icon" href="icon-dt.png" />
+<script is:inline>{const m=matchMedia('(prefers-color-scheme:dark)'),d=()=>{document.getElementById('icon').href=m.matches?'icon-toi.png':'icon-sang.png'};d();m.addEventListener('change',d)}</script>
 <link rel="preload" as="image" type="image/avif" imagesrcset={bo('h1')} imagesizes="100vw" media="(min-aspect-ratio: 1000001/1000000)" fetchpriority="high" />
 <link rel="preload" as="image" type="image/avif" imagesrcset={bo('v1')} imagesizes="100vw" media="(max-aspect-ratio: 1/1)" fetchpriority="high" />
 <script type="application/ld+json" set:html={JSON.stringify(ld)} />
