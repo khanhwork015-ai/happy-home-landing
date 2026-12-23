@@ -32,7 +32,8 @@ void main(){
   gl_FragColor=vec4(c,1.);}`;
 
 const NANG = [.7, .5, 1, 1, 0, 0];
-const taiHinh = (src) => new Promise((ok, loi) => { const i = new Image(); i.onload = () => i.decode().then(() => ok(i), () => ok(i)); i.onerror = loi; i.src = src; });
+const taiHinh = (src, lan = 3) => new Promise((ok, loi) => { const i = new Image(); i.onload = () => i.decode().then(() => ok(i), () => ok(i)); i.onerror = loi; i.src = src; })
+  .catch((e) => { if (lan < 2) throw e; return new Promise((r) => setTimeout(r, 900)).then(() => taiHinh(src, lan - 1)); });
 
 export default async function dungPhim({ goi, viTri, CUOI, phong, dangChay }) {
   const canvas = document.getElementById('khung'), goc = document.documentElement;

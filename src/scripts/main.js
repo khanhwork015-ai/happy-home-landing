@@ -17,6 +17,9 @@ const taiLop = (i) => {
 };
 const taiAnh = (r) => $$('img[data-src]', r).forEach((im) => { im.src = im.dataset.src; delete im.dataset.src; });
 
+// Mạng chập chờn: ảnh lỗi thì tự tải lại một lần
+addEventListener('error', (e) => { const im = e.target; if (im.tagName === 'IMG' && im.currentSrc && !im.dataset.lai) { im.dataset.lai = 1; setTimeout(() => { im.src = im.src; }, 1200); } }, true);
+
 /* ---------- Vị trí trong ngày ---------- */
 let moc = [];
 const doMoc = () => { moc = canh.map((c) => c.offsetTop); moc.push(ghe.offsetTop); };
