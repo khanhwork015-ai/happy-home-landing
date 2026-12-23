@@ -1,0 +1,168 @@
+---
+import '@fontsource-variable/alegreya/index.css';
+import '@fontsource/be-vietnam-pro/400.css';
+import '@fontsource/be-vietnam-pro/600.css';
+import '../styles/global.css';
+import quan from '../data/quan.json';
+import menu from '../data/menu.json';
+import phong from '../data/phong.json';
+
+const canh = [
+  { gio: '06:00', nhan: '', h: 'Một ngày ở Happy Home', p: 'Cà phê sân vườn, nhà gỗ hai tầng và phòng nghỉ tại Cà Mau.' },
+  { gio: '07:00', nhan: 'Sáng', h: 'Sáng, một tô phở gà nóng', p: 'Phở gà, hủ tiếu xương, bánh mì ốp la. Món sáng từ 25K, cà phê từ 18K.', nut: 'Xem thực đơn', mo: 'menu' },
+  { gio: '11:00', nhan: 'Trưa', h: 'Trưa, ngồi dưới bóng cây', p: 'Sân vườn nhiều cây, có dù xanh và bàn ghế ngoài trời.', nut: 'Xem ảnh quán', mo: 'anh' },
+  { gio: '16:00', nhan: 'Chiều', h: 'Chiều, lên nhà gỗ tầng hai', p: 'Nắng xiên qua lan can, nhìn xuống cả sân vườn.', nut: 'Nhắn quán giữ bàn', mo: 'nhan' },
+  { gio: '19:00', nhan: 'Tối', h: 'Tối, lên đèn nghe nhạc', p: 'Bolero, nhạc trẻ và live band thay phiên mỗi tuần.', nut: 'Nhắn quán giữ chỗ', mo: 'nhan', ghiChu: 'Hình minh hoạ cảnh lên đèn' },
+  { gio: '22:00', nhan: 'Phòng', h: 'Đêm, về phòng nghỉ', p: 'Phòng VIP, phòng đôi, phòng đơn và phòng họp. Khu lưu trú đang hoàn thiện.', nut: 'Xem các phòng', mo: 'phong', ghiChu: 'Hình phối cảnh thiết kế' },
+];
+const anh = [['Cây cảnh giữa sân','p'],['Bồn hoa dưới gốc cây','l'],['Nhà gỗ hai tầng','p'],['Lối đi trong vườn','l'],['Cầu thang gỗ','p'],['Hành lang tầng hai','p'],['Bàn ngoài sân','p'],['Cổng vào quán','l'],['Bonsai trước cổng','p'],['Mái ngói và giàn hoa','l'],['Hồ nước ở sảnh','p'],['Cây thông Noel 2026','p']];
+const mota = 'Cà phê sân vườn, nhà gỗ hai tầng, đêm nhạc cuối tuần và phòng nghỉ tại KĐT Happy Home, Cà Mau. Mở cửa 06:00 đến 22:00.';
+const ld = { '@context': 'https://schema.org', '@type': 'CafeOrCoffeeShop', name: quan.ten, address: quan.diaChi, openingHours: 'Mo-Su 06:00-22:00', url: quan.facebook, hasMap: quan.banDo, geo: { '@type': 'GeoCoordinates', latitude: 9.188399, longitude: 105.178577 } };
+const icon = { phong: 'M3 18v-6h18v6M3 15h18M5 12V7h14v5M9 12v-2h6v2', menu: 'M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM17 10h2a2 2 0 0 1 0 5h-2M8 3v3M12 3v3', duong: 'M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11zM12 7.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5', nhan: 'M4 5h16v11H11l-5 4v-4H4z' };
+---
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8" />
+<title>Happy Home Hotel & Coffee, Cà Mau</title>
+<meta name="claude:search" content="Trang giới thiệu Happy Home Hotel & Coffee tại Cà Mau: sáu cảnh trong một ngày từ sáng đến đêm, có thực đơn, ảnh quán, phòng nghỉ, chỉ đường và nút nhắn tin. Landing page một trang, chuyển cảnh theo giờ." />
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+<meta name="description" content={mota} />
+<meta name="robots" content="noindex" />
+<meta name="theme-color" content="#1B120C" />
+<meta property="og:title" content="Một ngày ở Happy Home" />
+<meta property="og:description" content={mota} />
+<meta property="og:image" content="https://khanhwork015-ai.github.io/happy-home-landing/og.jpg" />
+<meta property="og:type" content="website" />
+<link rel="icon" href="icon.png" />
+<link rel="preload" as="image" href="img/m1.webp" media="not all and (min-width:900px) and (orientation:landscape)" fetchpriority="high" />
+<link rel="preload" as="image" href="img/d1.webp" media="(min-width:900px) and (orientation:landscape)" fetchpriority="high" />
+<script type="application/ld+json" set:html={JSON.stringify(ld)} />
+<script is:inline>
+  // Quyết định sớm để không nháy: máy bàn có chuột mới chạy bản điện ảnh.
+  if (matchMedia('(min-width:1024px) and (orientation:landscape) and (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)').matches && !navigator.connection?.saveData) document.documentElement.classList.add('phim', 'mo-man');
+  try { if (localStorage.chuLon === '1') document.documentElement.classList.add('chu-lon'); } catch {}
+</script>
+</head>
+<body>
+<div id="nen" aria-hidden="true">
+  {canh.map((_, i) => (
+    <picture class="lop" style={`z-index:${i}`}>
+      <source media="(min-width:900px) and (orientation:landscape)" srcset={i ? undefined : 'img/d1.webp'} data-srcset={`img/d${i + 1}.webp`} />
+      <img src={i ? undefined : 'img/m1.webp'} data-src={`img/m${i + 1}.webp`} alt="" decoding="async" />
+    </picture>
+  ))}
+  <canvas id="khung"></canvas>
+  <div class="phu"></div>
+</div>
+
+<header>
+  <button class="logo" data-toi="0" aria-label="Về đầu trang"><img src="img/logo.webp" alt="Happy Home Hotel & Coffee" width="640" height="421" /></button>
+  <nav class="mat-troi" aria-label="Các cảnh trong ngày">
+    <i class="tia"></i><i class="mt"></i>
+    {canh.slice(1).map((c, i) => <button data-toi={i + 1}><span class="g">{c.gio}</span> {c.nhan}</button>)}
+  </nav>
+  <nav class="tren" aria-label="Lối tắt">
+    <button data-mo="phong">Phòng</button><button data-mo="menu">Thực đơn</button>
+    <a href={quan.banDo} target="_blank" rel="noopener">Chỉ đường</a><button data-mo="nhan">Nhắn tin</button>
+  </nav>
+</header>
+
+<main>
+  {canh.map((c, i) => (
+    <section class="canh" id={`canh-${i}`} data-i={i}>
+      <div class="chu">
+        {i === 0 && <img class="logo-dau" src="img/logo.webp" alt="" width="640" height="421" />}
+        {i === 0 ? <h1>{c.h}</h1> : <h2>{c.h}</h2>}
+        <p>{c.p}</p>
+        {i === 0 && <p class="trang-thai" id="trang-thai"></p>}
+        {i === 4 && <div class="ve" id="ve">
+          <p id="ve-nhac"><b>{quan.demNhac.ten}</b><span>{quan.demNhac.moTa}</span></p>
+          <p id="ve-uu-dai"><b>{quan.uuDai.ten}</b><span>{quan.uuDai.han}. {quan.uuDai.moTa}</span></p>
+        </div>}
+        {i === 5 && <ul class="ds-phong">{phong.map((r, k) => <li><button data-mo="phong" data-phong={k} aria-current={k === 0 ? 'true' : undefined}>{r.ten}</button></li>)}</ul>}
+        {i === 0
+          ? <button class="nut vang" id="xem-nhanh"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor" /></svg>Xem nhanh 45 giây</button>
+          : <button class="nut vang" data-mo={c.mo} data-chu-de={i === 4 ? 'nhac' : undefined}>{c.nut}</button>}
+        {c.ghiChu && <p class="ghi-chu">{c.ghiChu}</p>}
+      </div>
+    </section>
+  ))}
+  <section id="ghe">
+    <div class="ghe-anh"><img src="img/hotel.webp" alt="Mặt tiền Happy Home Hotel" width="1087" height="839" loading="lazy" /></div>
+    <div class="ghe-chu">
+      <h2>Ghé Happy Home</h2>
+      <dl>
+        <div><dt>Địa chỉ</dt><dd>{quan.diaChi}</dd></div>
+        <div><dt>Giờ mở cửa</dt><dd>06:00 đến 22:00, mỗi ngày</dd></div>
+        <div><dt>Hotline</dt><dd>{quan.hotline ? <a href={`tel:${quan.hotline}`}>{quan.hotline}</a> : 'Sắp có'}</dd></div>
+      </dl>
+      <div class="hai-nut">
+        <a class="nut xanh" href={quan.banDo} target="_blank" rel="noopener">Chỉ đường tới quán</a>
+        <button class="nut vien" data-mo="nhan">Nhắn tin</button>
+      </div>
+      <p class="cuoi"><a href={quan.facebook} target="_blank" rel="noopener">Facebook của quán</a><button id="chu-lon" aria-pressed="false">Chữ lớn</button><button data-toi="0">Xem lại từ đầu</button></p>
+      <p class="demo">Bản demo để xem thử</p>
+    </div>
+  </section>
+</main>
+
+<div class="dieu-khien" id="dieu-khien" hidden>
+  <button class="nut mo" id="dung">Tạm dừng</button><button class="nut vang" id="tiep">Tiếp theo</button>
+  <button class="thoat" id="thoat">Thoát xem nhanh</button>
+</div>
+
+<nav class="duoi" aria-label="Menu chính">
+  <button data-mo="phong"><svg viewBox="0 0 24 24" aria-hidden="true"><path d={icon.phong} /></svg>Phòng</button>
+  <button data-mo="menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d={icon.menu} /></svg>Thực đơn</button>
+  <a href={quan.banDo} target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d={icon.duong} /></svg>Chỉ đường</a>
+  <button data-mo="nhan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d={icon.nhan} /></svg>Nhắn tin</button>
+</nav>
+
+<dialog id="menu" aria-labelledby="t-menu">
+  <div class="dau"><h2 id="t-menu">Thực đơn</h2><button class="dong">Đóng</button></div>
+  <div class="tim"><label for="tim-mon">Tìm món</label><input id="tim-mon" type="search" placeholder="Ví dụ: cà phê, phở" autocomplete="off" /></div>
+  <div class="nhom" role="group" aria-label="Nhóm món">{menu.map((g, i) => <button data-nhom={i} aria-pressed={i === 0 ? 'true' : 'false'}>{g.nhom}</button>)}</div>
+  <div class="than" tabindex="-1">
+    {menu.map((g, i) => <section class="nh" data-nh={i}><h3>{g.nhom}</h3><ul>{g.mon.map(([t, k]) => <li><span>{t}</span><b>{k}K</b></li>)}</ul></section>)}
+    <p class="trong" id="khong-thay" hidden>Chưa có món này. Thử gõ ngắn hơn, hoặc nhắn quán để hỏi.</p>
+    <p class="chan" id="gia-ghi-chu">Giá mở bán thử, áp dụng 26/12 đến hết 31/12/2026.</p>
+  </div>
+</dialog>
+
+<dialog id="phong" aria-labelledby="t-phong">
+  <div class="dau"><h2 id="t-phong">Phòng nghỉ</h2><button class="dong">Đóng</button></div>
+  <div class="nhom" role="group" aria-label="Loại phòng">{phong.map((r, i) => <button data-chon={i} aria-pressed={i === 0 ? 'true' : 'false'}>{r.ten}</button>)}</div>
+  <div class="than" tabindex="-1">
+    {phong.map((r, i) => (
+      <article class="ph" data-ph={i} hidden={i > 0}>
+        <div class="dai" tabindex="0" aria-label={`Ảnh ${r.ten}`}>{Array.from({ length: r.anh }, (_, k) => <img data-src={`img/${r.id}-${k + 1}.webp`} alt={`Phối cảnh ${r.ten}, hình ${k + 1}`} width="1100" height="710" />)}</div>
+        <div class="lat"><button data-lat="-1">Hình trước</button><span class="dem">1 / {r.anh}</span><button data-lat="1">Hình sau</button></div>
+        <h3>{r.ten}</h3><p>{r.moTa}</p>
+        <ul class="tien-nghi">{r.co.map((x) => <li>{x}</li>)}</ul>
+        <p class="ghi-chu">Hình phối cảnh thiết kế. Khu lưu trú đang hoàn thiện, giá phòng sẽ cập nhật sau.</p>
+        <a class="nut xanh" target="_blank" rel="noopener" href={`${quan.messenger}?text=${encodeURIComponent(`Chào Happy Home, mình muốn hỏi về ${r.ten.toLowerCase().replace('vip', 'VIP')}.`)}`}>Hỏi {r.ten.toLowerCase().replace('vip', 'VIP')}</a>
+      </article>
+    ))}
+  </div>
+</dialog>
+
+<dialog id="anh" aria-labelledby="t-anh">
+  <div class="dau"><h2 id="t-anh">Ảnh quán</h2><button class="dong">Đóng</button></div>
+  <div class="than luoi" tabindex="-1">{anh.map(([t, k], i) => <figure class={k}><img data-src={`img/g${i + 1}.webp`} alt={t} width={k === 'p' ? 3 : 4} height={k === 'p' ? 4 : 3} /><figcaption>{t}</figcaption></figure>)}</div>
+</dialog>
+
+<dialog id="nhan" aria-labelledby="t-nhan">
+  <div class="dau"><h2 id="t-nhan">Nhắn cho quán</h2><button class="dong">Đóng</button></div>
+  <div class="than" tabindex="-1">
+    <p>Chọn việc bạn cần, Messenger sẽ mở ra.</p>
+    {[['ban', 'Giữ bàn', 'mình muốn giữ bàn.'], ['nhac', 'Giữ chỗ đêm nhạc', 'mình muốn giữ chỗ đêm nhạc.'], ['phong', 'Hỏi phòng nghỉ', 'mình muốn hỏi về phòng nghỉ.'], ['khac', 'Hỏi chuyện khác', 'mình muốn hỏi chút.']].map(([id, t, m]) => <a class="lua" data-viec={id} target="_blank" rel="noopener" href={`${quan.messenger}?text=${encodeURIComponent('Chào Happy Home, ' + m)}`}>{t}</a>)}
+    <div class="goi"><b>Gọi hotline</b><span>{quan.hotline || 'Sắp có'}</span></div>
+  </div>
+</dialog>
+
+<div id="man" aria-hidden="true"><i></i><img src="img/logo.webp" alt="" /></div>
+<script type="application/json" id="du-lieu" set:html={JSON.stringify({ quan, phong: phong.map((r) => r.id) })} />
+<script>import '../scripts/main.js';</script>
+</body>
+</html>

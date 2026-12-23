@@ -1,0 +1,11 @@
+[
+ {"nhom":"Cà phê","mon":[["Cà phê đá",18],["Cà phê sữa nóng",20],["Cà phê sữa đá",20],["Bạc xỉu nóng",20],["Bạc xỉu đá",20],["Cà phê gừng nóng",25],["Cà phê gừng đá",25],["Cà phê kem muối",30],["Cacao nóng",25],["Cacao đá",25]]},
+ {"nhom":"Ăn sáng","mon":[["Phở gà đặc biệt",50],["Phở gà thường",40],["Phở gà nhỏ",30],["Hủ tiếu xương đặc biệt",45],["Hủ tiếu xương thường",35],["Hủ tiếu xương nhỏ",25],["Bánh mì ốp la + pate",25]]},
+ {"nhom":"Trà trái cây","mon":[["Trà lựu đỏ hoa hồng",35],["Trà ổi hồng dâu tây",35],["Trà lài đác thơm",35],["Trà mãng cầu",35],["Trà mãng cầu chanh dây",35],["Trà me mãng cầu",35],["Trà lài thơm me",35],["Trà đào cam sả",35],["Trà vải hoa hồng",35],["Trà nho quế hoa",35],["Trà xoài chanh dây",35],["Trà lài thơm xoài",35],["Hồng bì si mơ",35],["Bưởi hồng bạch đào",35],["Trà kiwi táo xanh",35],["Molly mùa xanh",35],["Trà cherry bạch đào",35],["Bưởi hồng hoa cam",35]]},
+ {"nhom":"Trà sữa","mon":[["Hồng trà sữa nguyên lá",30],["Trà sữa kem phô mai",35],["Trà sữa lài",30],["Ô long sữa",30],["Trà sữa full topping",40],["Trà sữa matcha",35],["Matcha latte",35],["Sữa tươi trân châu đường đen",35],["Matcha sữa tươi trân châu đường đen",35]]},
+ {"nhom":"Sinh tố","mon":[["Sinh tố bơ",35],["Sinh tố mãng cầu",35],["Sinh tố xoài",35]]},
+ {"nhom":"Nước ép","mon":[["Cam ép",25],["Nước ép táo",25],["Nước ép dưa hấu",25],["Nước ép thơm",25]]},
+ {"nhom":"Yogurt, soda","mon":[["Yogurt việt quất",35],["Yogurt xoài",35],["Yogurt cherry",35],["Yogurt dâu",35],["Monin soda",35]]},
+ {"nhom":"Đồ uống khác","mon":[["Lipton",20],["Dừa tươi",20],["Nước chanh",25],["Đá me",25]]},
+ {"nhom":"Topping","mon":[["Thạch quế hoa",5],["Trân châu trắng",5],["Thạch trà",5],["Phô mai tươi",5],["Kem phô mai dẻo",5],["Phô mai viên",5],["Thạch phô mai",5],["Trân châu đen",5],["Pudding",5]]}
+]

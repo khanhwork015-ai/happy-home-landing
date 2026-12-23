@@ -1,0 +1,7 @@
+[
+ {"id":"vip2","ten":"Phòng VIP 2","moTa":"Một giường lớn, góc ngồi nhìn ra cửa kính, bếp riêng và phòng tắm có bồn.","co":["Giường lớn","Bếp riêng","Bàn ăn","Bồn tắm"],"anh":6},
+ {"id":"vip1","ten":"Phòng VIP 1","moTa":"Hai giường, phòng ăn tách riêng, bếp đầy đủ. Hợp cho gia đình.","co":["Hai giường","Phòng ăn riêng","Bếp riêng","Tủ lạnh"],"anh":6},
+ {"id":"doi","ten":"Phòng đôi","moTa":"Hai giường, bàn ăn và ghế đọc sách, có bếp trong phòng.","co":["Hai giường","Bếp riêng","Bàn ăn","Tivi"],"anh":4},
+ {"id":"don","ten":"Phòng đơn","moTa":"Năm phòng với nhiều cách bài trí, tông gỗ và be, có bàn trang điểm.","co":["Bàn trang điểm","Tủ áo","Tivi","Phòng tắm kính"],"anh":6},
+ {"id":"hop","ten":"Phòng họp","moTa":"Hai phòng họp ở tầng 4, bàn dài và màn hình lớn.","co":["Tầng 4","Bàn họp dài","Màn hình lớn"],"anh":3}
+]
